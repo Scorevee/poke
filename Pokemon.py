@@ -178,25 +178,25 @@ def obrir_seleccio():
 #FOTOS
     #Typhlosion
     foto_ty = tk.PhotoImage(file="pokemon/157.png").zoom(5).subsample(4)
-    etiqueta_ty = tk.Label(finestra_selec, image=foto_ty, bg="orange")
+    img_ty = fons.create_image(800, 25, image=foto_ty, anchor="nw", state="hidden")
     def mostrar(event):
-        etiqueta_ty.place(x=800, y=25)
+        fons.itemconfig(img_ty, state="normal")
 
     def amagar(event):
-        etiqueta_ty.place_forget()
+        fons.itemconfig(img_ty, state="hidden")
 
     boto_ty.bind("<Enter>", mostrar)
-    boto_ty.bind("<Leave>", amagar)
+    boto_ty.bind("<Leave>", amagar) 
 
 
     #Flareon
     foto_fl = tk.PhotoImage(file="pokemon/136.png").zoom(3).subsample(2)
-    etiqueta_fl = tk.Label(finestra_selec, image=foto_fl, bg="orange")
+    img_fl = fons.create_image(700, 0, image=foto_fl, anchor="nw", state="hidden")
     def mostrar(event):
-        etiqueta_fl.place(x=700, y=0)
+        fons.itemconfig(img_fl, state="normal")
 
     def amagar(event):
-        etiqueta_fl.place_forget()
+        fons.itemconfig(img_fl, state="hidden")
 
     boto_fl.bind("<Enter>", mostrar)
     boto_fl.bind("<Leave>", amagar)
@@ -204,84 +204,84 @@ def obrir_seleccio():
 
     #Torkoal
     foto_to = tk.PhotoImage(file="pokemon/324.png")
-    etiqueta_to = tk.Label(finestra_selec, image=foto_to, bg="orange")
+    img_to = fons.create_image(800, 0, image=foto_to, anchor="nw", state="hidden")
     def mostrar(event):
-        etiqueta_to.place(x=800, y=0)
+        fons.itemconfig(img_to, state="normal")
 
     def amagar(event):
-        etiqueta_to.place_forget()
+        fons.itemconfig(img_to, state="hidden")
 
     boto_to.bind("<Enter>", mostrar)
     boto_to.bind("<Leave>", amagar)
 
     #Milotic
     foto_mi = tk.PhotoImage(file="pokemon/VhJnxCo.png")
-    etiqueta_mi = tk.Label(finestra_selec, image=foto_mi, bg="orange")
+    img_mi = fons.create_image(800, 0, image=foto_mi, anchor="nw", state="hidden")
     def mostrar(event):
-        etiqueta_mi.place(x=800, y=0)
+        fons.itemconfig(img_mi, state="normal")
 
     def amagar(event):
-        etiqueta_mi.place_forget()
+        fons.itemconfig(img_mi, state="hidden")
 
     boto_mi.bind("<Enter>", mostrar)
     boto_mi.bind("<Leave>", amagar)
 
     #Vaporeon
     foto_va = tk.PhotoImage(file="pokemon/134.png")
-    etiqueta_va = tk.Label(finestra_selec, image=foto_va, bg="orange")
+    img_va = fons.create_image(800, 0, image=foto_va, anchor="nw", state="hidden")
     def mostrar(event):
-        etiqueta_va.place(x=800, y=0)
+        fons.itemconfig(img_va, state="normal")
 
     def amagar(event):
-        etiqueta_va.place_forget()
+        fons.itemconfig(img_va, state="hidden")
 
     boto_va.bind("<Enter>", mostrar)
     boto_va.bind("<Leave>", amagar)
 
     #Floatzel
     foto_fo = tk.PhotoImage(file="pokemon/419.png")
-    etiqueta_fo = tk.Label(finestra_selec, image=foto_fo, bg="orange")
+    img_fo = fons.create_image(800, 0, image=foto_fo, anchor="nw", state="hidden")
     def mostrar(event):
-        etiqueta_fo.place(x=800, y=0)
+        fons.itemconfig(img_fo, state="normal")
 
     def amagar(event):
-        etiqueta_fo.place_forget()
+        fons.itemconfig(img_fo, state="hidden")
 
     boto_fo.bind("<Enter>", mostrar)
     boto_fo.bind("<Leave>", amagar)
 
     #Serpior
     foto_se = tk.PhotoImage(file="pokemon/800px-Serperior.png").subsample(2, 2)
-    etiqueta_se = tk.Label(finestra_selec, image=foto_se, bg="orange")
+    img_se = fons.create_image(850, 50, image=foto_se, anchor="nw", state="hidden")
     def mostrar(event):
-        etiqueta_se.place(x=850, y=50)
+        fons.itemconfig(img_se, state="normal")
 
     def amagar(event):
-        etiqueta_se.place_forget()
+        fons.itemconfig(img_se, state="hidden")
 
     boto_se.bind("<Enter>", mostrar)
     boto_se.bind("<Leave>", amagar)
 
     #Leafeon
     foto_le = tk.PhotoImage(file="pokemon/470.png")
-    etiqueta_le = tk.Label(finestra_selec, image=foto_le, bg="orange")
+    img_le = fons.create_image(850, 0, image=foto_le, anchor="nw", state="hidden")
     def mostrar(event):
-        etiqueta_le.place(x=850, y=0)
+        fons.itemconfig(img_le, state="normal")
 
     def amagar(event):
-        etiqueta_le.place_forget()
+        fons.itemconfig(img_le, state="hidden")
 
     boto_le.bind("<Enter>", mostrar)
     boto_le.bind("<Leave>", amagar)
 
     #Sceptile
     foto_sc = tk.PhotoImage(file="pokemon/254.png")
-    etiqueta_sc = tk.Label(finestra_selec, image=foto_sc, bg="orange")
+    img_sc = fons.create_image(850, 0, image=foto_sc, anchor="nw", state="hidden")
     def mostrar(event):
-        etiqueta_sc.place(x=850, y=0)
+        fons.itemconfig(img_sc, state="normal")
 
     def amagar(event):
-        etiqueta_sc.place_forget()
+        fons.itemconfig(img_sc, state="hidden")
 
     boto_sc.bind("<Enter>", mostrar)
     boto_sc.bind("<Leave>", amagar)
