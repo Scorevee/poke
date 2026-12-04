@@ -35,6 +35,10 @@ def obrir_seleccio():
     # Creem la finestra secundària vinculada a la mare
     finestra_selec = tk.Frame(finestra_mare, bg="orange")
     finestra_selec.place(x=0, y=0, width=1300, height=800)
+
+    fons = tk.Canvas(finestra_selec, bg="orange", highlightthickness=0)
+    fons.place(x=0, y=0, width=1300, height=800)
+
     # Contingut de la nova finestra
     #Label que indica el turno del jugador
     label_torn = tk.Label(finestra_selec, text=("J",torn), font=("Arial", 30, "bold"), bg="orange", fg="black")
@@ -172,8 +176,8 @@ def obrir_seleccio():
 
 
 #FOTOS
-    #Typholsion
-    foto_ty = tk.PhotoImage(file="pokemon/157.png")
+    #Typhlosion
+    foto_ty = tk.PhotoImage(file="pokemon/157.png").zoom(5).subsample(4)
     etiqueta_ty = tk.Label(finestra_selec, image=foto_ty, bg="orange")
     def mostrar(event):
         etiqueta_ty.place(x=800, y=25)
@@ -186,10 +190,10 @@ def obrir_seleccio():
 
 
     #Flareon
-    foto_fl = tk.PhotoImage(file="pokemon/136.png")
+    foto_fl = tk.PhotoImage(file="pokemon/136.png").zoom(3).subsample(2)
     etiqueta_fl = tk.Label(finestra_selec, image=foto_fl, bg="orange")
     def mostrar(event):
-        etiqueta_fl.place(x=800, y=0)
+        etiqueta_fl.place(x=700, y=0)
 
     def amagar(event):
         etiqueta_fl.place_forget()
