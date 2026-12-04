@@ -46,17 +46,14 @@ multiplicador = {
 
 FACTOR_DANY = 5   # puja'l per fer els combats més curts, baixa'l per fer-los més llargs
 
-
 def buscar(nom):
     for p in pokemons_h:
         if p[0] == nom:
             return p
 
-
 def atacs_del_pokemon(nom):
     # 2 atacs del seu tipus + els 2 normals
     return [a for a in atacs if a[1] == tipus_pokemon[nom] or a[1] == 'Normal']
-
 
 def calcular_dany(atacant, atac, defensor):
     nom_atac, tipus_atac, poder, categoria = atac
