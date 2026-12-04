@@ -1,6 +1,6 @@
 import tkinter as tk
 from api_login import *
-from poke.Pokemon_stats import *
+from Pokemon_stats import *
 app = "Pokemon3v3"
 pokemonj1 = []
 pokemonj2 = []

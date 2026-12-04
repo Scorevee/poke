@@ -61,4 +61,4 @@ def calcular_dany(atacant, atac, defensor):
         def_stat = d[5]
     mult = multiplicador[tipus_atac][d[7]]
     dany = ((poder * atac_stat / 50) / def_stat + 2) * mult * FACTOR_DANY
-    return int(dany), mult
+    return int(dany), mult  
