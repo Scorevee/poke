@@ -191,7 +191,7 @@ def obrir_seleccio():
 
     #Flareon
     foto_fl = tk.PhotoImage(file="pokemon/136.png").zoom(3).subsample(2)
-    img_fl = fons.create_image(700, 0, image=foto_fl, anchor="nw", state="hidden")
+    img_fl = fons.create_image(725, -30, image=foto_fl, anchor="nw", state="hidden")
     def mostrar(event):
         fons.itemconfig(img_fl, state="normal")
 
@@ -203,7 +203,7 @@ def obrir_seleccio():
 
 
     #Torkoal
-    foto_to = tk.PhotoImage(file="pokemon/324.png")
+    foto_to = tk.PhotoImage(file="pokemon/324.png").zoom(4).subsample(3)
     img_to = fons.create_image(800, 0, image=foto_to, anchor="nw", state="hidden")
     def mostrar(event):
         fons.itemconfig(img_to, state="normal")
