@@ -449,7 +449,6 @@ fotos_combat = {}
 
 # Elements de la pantalla
 lbl_nom = {}
-lbl_tipus = {}
 lbl_ps = {}
 barra_vida = {}
 lbl_foto = {}
@@ -487,27 +486,22 @@ def crear_boto_atac(panell, j, n, x, y):
     boto.place(x=x, y=y, width=270, height=85)
     return boto
 
-
 def crear_boto_canvi(panell, j, n, x, y):
     boto = tk.Button(panell, font=("Arial", 14, "bold"), bg="#1b2740", fg="white", disabledforeground="gray",
                      command=lambda: triar_canvi(j, n))
     boto.place(x=x, y=y, width=270, height=45)
     return boto
 
-
 def crear_panell(j, x, color):
     # Un panell és la meitat de la pantalla: un per cada jugador
-    fons = "#101828"
-    panell = tk.Frame(frame_combat, bg=fons, highlightbackground=color, highlightthickness=3)
+    fons = "#0b1220"      # mateix color que el fons del combat (així no es veu el quadrat)
+    panell = tk.Frame(frame_combat, bg=fons)
     panell.place(x=x, y=100, width=600, height=600)
 
     tk.Label(panell, text="J" + str(j), font=("Arial", 22, "bold"), bg=fons, fg=color).place(x=15, y=10)
 
     lbl_nom[j] = tk.Label(panell, font=("Arial", 30, "bold"), bg=fons, fg="white")
     lbl_nom[j].place(x=15, y=50)
-
-    lbl_tipus[j] = tk.Label(panell, font=("Arial", 12, "bold"), fg="white")
-    lbl_tipus[j].place(x=20, y=110)
 
     lbl_ps[j] = tk.Label(panell, font=("Arial", 26, "bold"), bg=fons, fg="white")
     lbl_ps[j].place(x=15, y=145)
@@ -556,10 +550,9 @@ def obrir_combat():
     label_torn_combat = tk.Label(frame_combat, text="Torn 1", font=("Arial", 30, "bold"), bg="#0b1220", fg="#f2c14e")
     label_torn_combat.place(x=20, y=20)
 
-    # Els dos panells i el VS al mig
+    # Els dos panells
     crear_panell(1, 20, "#e8553d")
     crear_panell(2, 680, "#3b8fe0")
-    tk.Label(frame_combat, text="VS", font=("Arial", 28, "bold"), bg="#0b1220", fg="#f2c14e").place(x=650, y=400, anchor="center")
 
     finestra_mare.bind("<Key>", tecla_premuda)     # activem el teclat
     actualitzar_pantalla()
@@ -579,7 +572,6 @@ def actualitzar_pantalla():
 
         # Nom, tipus i vida
         lbl_nom[j].config(text=nom)
-        lbl_tipus[j].config(text=" " + tipus.upper() + " ", bg=colors_tipus[tipus])
         lbl_ps[j].config(text="PS " + str(ps) + " / " + str(vida_maxima))
 
         # Barra de vida (verda, groga o vermella)
