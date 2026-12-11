@@ -607,11 +607,10 @@ def actualitzar_pantalla():
 
     activar_botons()
 
-
 def activar_botons():
     # Decidim quins botons es poden prémer i quins no
     for j in (1, 2):
-        # Atacs: només si no has triat ja res i ningú ha de canviar de Pokémon
+        # Atacs
         estat = "normal"
         if fi_partida or accio[j] != None or debilitat[1] or debilitat[2]:
             estat = "disabled"
@@ -624,19 +623,17 @@ def activar_botons():
             pot_canviar = False
             if vida[banqueta[n]] > 0 and not fi_partida:
                 if debilitat[j]:
-                    pot_canviar = True       # el meu Pokémon ha caigut: haig de triar-ne un
+                    pot_canviar = True
                 elif not debilitat[1] and not debilitat[2] and accio[j] == None:
-                    pot_canviar = True       # torn normal: puc canviar si encara no he triat
+                    pot_canviar = True
             if pot_canviar:
                 botons_canvi[j][n].config(state="normal")
             else:
                 botons_canvi[j][n].config(state="disabled")
 
-
-# ---------- Quan un jugador prem una tecla ----------
-
+# Quan un jugador prem una tecla
 def tecla_premuda(event):
-    tecla = event.keysym.upper()        # la lletra premuda, en majúscula
+    tecla = event.keysym.upper()
     for j in (1, 2):
         for n in range(4):
             if tecla == tecles_atac[j][n]:
@@ -645,44 +642,34 @@ def tecla_premuda(event):
             if tecla == tecles_canvi[j][n]:
                 prem_si_es_pot(botons_canvi[j][n])
 
-
 def prem_si_es_pot(boto):
-    # Només es prem si el botó està actiu (així no es poden fer trampes)
     if str(boto.cget("state")) == "normal":
         boto.invoke()
 
-
-# ---------- Quan un jugador prem un botó ----------
-
+# Quan un jugador prem un botó
 def triar_atac(j, n):
-    # El jugador j ha premut l'atac número n
     accio[j] = ("atac", atacs_del_pokemon(pokemon_actiu(j))[n])
     actualitzar_pantalla()
     mirar_si_han_triat_tots_dos()
 
-
 def triar_canvi(j, n):
-    # El jugador j ha premut el Pokémon número n de la banqueta
     nou_pokemon = pokemons_banqueta(j)[n]
 
     if debilitat[j]:
-        # El seu Pokémon havia caigut: el canvi es fa ara mateix i comença un torn nou
         actiu[j] = equips[j].index(nou_pokemon)
         debilitat[j] = False
         nou_torn()
     else:
-        # Canvi normal: es farà quan els dos hagin triat
         accio[j] = ("canvi", nou_pokemon)
         actualitzar_pantalla()
         mirar_si_han_triat_tots_dos()
-
 
 def mirar_si_han_triat_tots_dos():
     if accio[1] != None and accio[2] != None:
         jugar_torn()
 
 
-# ---------- El torn ----------
+# Torn
 
 def jugar_torn():
     # 1) Primer es fan els canvis de Pokémon
