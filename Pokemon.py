@@ -669,11 +669,13 @@ def mirar_si_han_triat_tots_dos():
         jugar_torn()
 
 # Torn
+#1. Canvi
 def jugar_torn():
     for j in (1, 2):
         if accio[j][0] == "canvi":
             actiu[j] = equips[j].index(accio[j][1])
 
+#2. Atac
     ordre = [1, 2]
     velocitat1 = buscar(pokemon_actiu(1))[6]
     velocitat2 = buscar(pokemon_actiu(2))[6]
@@ -683,6 +685,7 @@ def jugar_torn():
         if accio[j][0] == "atac":
             fer_atac(j)
 
+#3. Comprovar si ha perdut
     accio[1] = None
     accio[2] = None
 
@@ -700,7 +703,7 @@ def jugar_torn():
     else:
         nou_torn()
 
-
+# Fer atac
 def fer_atac(j):
     atacant = pokemon_actiu(j)
     defensor = pokemon_actiu(altre(j))
@@ -715,6 +718,7 @@ def fer_atac(j):
     if vida[defensor] < 0:
         vida[defensor] = 0
 
+# Actualitzar la pantalla
 def nou_torn():
     global num_torn
     num_torn = num_torn + 1
@@ -722,6 +726,7 @@ def nou_torn():
     accio[2] = None
     actualitzar_pantalla()
 
+# Acabar la partida
 def acabar(guanyador):
     global fi_partida
     fi_partida = True
