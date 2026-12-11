@@ -581,13 +581,9 @@ def actualitzar_pantalla():
         barra_vida[j].create_rectangle(0, 0, ample, 18, fill=color_barra, width=0)
 
         # Foto del pokemon
-        if nom not in fotos_combat:
-            foto_gran = tk.PhotoImage(file=fotos_pokemon[nom])
-            reduccio = 1
-            while foto_gran.width() // reduccio > 220:
-                reduccio = reduccio + 1
-            fotos_combat[nom] = foto_gran.subsample(reduccio)
-        lbl_foto[j].config(image=fotos_combat[nom], bg=colors_tipus[tipus])
+        foto = tk.PhotoImage(file=fotos_pokemon[nom]).subsample(2)
+        lbl_foto[j].config(image=foto, bg=colors_tipus[tipus])
+        lbl_foto[j].image = foto
 
         # Els 4 atacs del Pokémon
         atacs_pokemon = atacs_del_pokemon(nom)
