@@ -287,7 +287,8 @@ def obrir_seleccio():
     boto_sc.bind("<Leave>", amagar)
 
 def actualitzar_torn():
-    label_torn.config(text="J " + str(torn))
+    label_torn.config(text="J" + str(torn))
+    label_torn.place(x=910, y=600)
     label_equips.config(text=(f"Jugador 1: {pokemonj1} | Jugador 2: {pokemonj2}"))
 
     # Quan els dos tenen 3 Pokémon: bloquegem els botons i apareix el botó de combatre
@@ -296,7 +297,7 @@ def actualitzar_torn():
             b.config(state="disabled", bg="gray", disabledforeground="white")
         label_torn.config(text="Equips complets")
         boto_combat = tk.Button(finestra_mare, text="Combatre!", font=("Arial", 30, "bold"), bg="yellow", command=obrir_combat)
-        boto_combat.place(x=800, y=520)
+        boto_combat.place(x=940, y=520)
 
 def typhlosion(boto_ty):
     global torn
