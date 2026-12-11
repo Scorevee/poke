@@ -580,7 +580,7 @@ def actualitzar_pantalla():
             color_barra = "#e8553d"
         barra_vida[j].create_rectangle(0, 0, ample, 18, fill=color_barra, width=0)
 
-        # Foto: la fem més petita fins que fa 220 de gran o menys
+        # Foto del pokemon
         if nom not in fotos_combat:
             foto_gran = tk.PhotoImage(file=fotos_pokemon[nom])
             reduccio = 1
