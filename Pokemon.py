@@ -215,8 +215,8 @@ def obrir_seleccio():
     boto_to.bind("<Leave>", amagar)
 
     #Milotic
-    foto_mi = tk.PhotoImage(file="pokemon/VhJnxCo.png")
-    img_mi = fons.create_image(800, 0, image=foto_mi, anchor="nw", state="hidden")
+    foto_mi = tk.PhotoImage(file="pokemon/VhJnxCo.png").zoom(4).subsample(3)
+    img_mi = fons.create_image(750, 0, image=foto_mi, anchor="nw", state="hidden")
     def mostrar(event):
         fons.itemconfig(img_mi, state="normal")
 
