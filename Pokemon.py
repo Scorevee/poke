@@ -227,8 +227,8 @@ def obrir_seleccio():
     boto_mi.bind("<Leave>", amagar)
 
     #Vaporeon
-    foto_va = tk.PhotoImage(file="pokemon/134.png")
-    img_va = fons.create_image(800, 0, image=foto_va, anchor="nw", state="hidden")
+    foto_va = tk.PhotoImage(file="pokemon/134.png").zoom(5).subsample(4)
+    img_va = fons.create_image(775, 0, image=foto_va, anchor="nw", state="hidden")
     def mostrar(event):
         fons.itemconfig(img_va, state="normal")
 
