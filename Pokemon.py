@@ -453,7 +453,6 @@ lbl_tipus = {}
 lbl_ps = {}
 barra_vida = {}
 lbl_foto = {}
-lbl_missatge = {}
 botons_atac = {}
 botons_canvi = {}
 
@@ -526,9 +525,6 @@ def crear_panell(j, x, color):
 
     lbl_foto[j] = tk.Label(panell, bg=fons)
     lbl_foto[j].place(x=360, y=15)
-
-    lbl_missatge[j] = tk.Label(panell, font=("Arial", 14), bg="#1b2740", fg="white", anchor="w", padx=10)
-    lbl_missatge[j].place(x=20, y=245, width=560, height=40)
 
     # 4 botons d'atac (2 files de 2)
     botons_atac[j] = []
@@ -634,7 +630,6 @@ def actualitzar_pantalla():
                 botons_canvi[j][n].config(text="[" + tecles_canvi[j][n] + "]  " + nom_banqueta + "  (K.O.)")
 
     activar_botons()
-    posar_missatges()
 
 
 def activar_botons():
@@ -660,28 +655,6 @@ def activar_botons():
                 botons_canvi[j][n].config(state="normal")
             else:
                 botons_canvi[j][n].config(state="disabled")
-
-
-def posar_missatges():
-    # El missatge que surt a cada panell
-    for j in (1, 2):
-        nom = pokemon_actiu(j)
-        if fi_partida:
-            if te_pokemons_vius(j):
-                text = "Has guanyat el combat!"
-            else:
-                text = "Has perdut el combat..."
-        elif debilitat[j]:
-            text = nom + " ha caigut! Tria un altre Pokémon."
-        elif debilitat[altre(j)]:
-            text = "Esperant que J" + str(altre(j)) + " triï un Pokémon..."
-        elif accio[j] == None:
-            text = "Què farà " + nom + "?"
-        elif accio[j][0] == "atac":
-            text = "Has triat " + accio[j][1][0] + ". Esperant a J" + str(altre(j)) + "..."
-        else:
-            text = "Has triat canviar a " + accio[j][1] + ". Esperant a J" + str(altre(j)) + "..."
-        lbl_missatge[j].config(text=text)
 
 
 # ---------- Quan un jugador prem una tecla ----------
