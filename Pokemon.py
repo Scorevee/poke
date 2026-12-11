@@ -700,7 +700,6 @@ def jugar_torn():
     else:
         nou_torn()
 
-
 def fer_atac(j):
     atacant = pokemon_actiu(j)
     defensor = pokemon_actiu(altre(j))
