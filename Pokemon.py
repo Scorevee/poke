@@ -570,7 +570,7 @@ def actualitzar_pantalla():
         lbl_nom[j].config(text=nom)
         lbl_ps[j].config(text="PS " + str(ps) + " / " + str(vida_maxima))
 
-        # Barra de vida (verda, groga o vermella)
+        # Barra de vida
         barra_vida[j].delete("all")
         ample = int(300 * ps / vida_maxima)
         color_barra = "#4caf6a"
