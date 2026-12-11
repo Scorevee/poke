@@ -668,16 +668,12 @@ def mirar_si_han_triat_tots_dos():
     if accio[1] != None and accio[2] != None:
         jugar_torn()
 
-
 # Torn
-
 def jugar_torn():
-    # 1) Primer es fan els canvis de Pokémon
     for j in (1, 2):
         if accio[j][0] == "canvi":
             actiu[j] = equips[j].index(accio[j][1])
 
-    # 2) Després els atacs. Ataca primer qui té més velocitat
     ordre = [1, 2]
     velocitat1 = buscar(pokemon_actiu(1))[6]
     velocitat2 = buscar(pokemon_actiu(2))[6]
@@ -687,17 +683,14 @@ def jugar_torn():
         if accio[j][0] == "atac":
             fer_atac(j)
 
-    # 3) Esborrem el que s'havia triat
     accio[1] = None
     accio[2] = None
 
-    # 4) Mirem si algun jugador s'ha quedat sense Pokémon vius
     for j in (1, 2):
         if not te_pokemons_vius(j):
             acabar(altre(j))
             return
 
-    # 5) Si algun Pokémon ha caigut, el seu jugador n'ha de triar un altre
     for j in (1, 2):
         if vida[pokemon_actiu(j)] <= 0:
             debilitat[j] = True
@@ -713,15 +706,14 @@ def fer_atac(j):
     defensor = pokemon_actiu(altre(j))
 
     if vida[atacant] <= 0:
-        return                      # ha caigut abans de poder atacar
+        return 
 
-    atac = accio[j][1]              # [nom, tipus, poder, categoria]
+    atac = accio[j][1]
     dany, mult = calcular_dany(atacant, atac, defensor)
 
     vida[defensor] = vida[defensor] - dany
     if vida[defensor] < 0:
         vida[defensor] = 0
-
 
 def nou_torn():
     global num_torn
@@ -730,17 +722,13 @@ def nou_torn():
     accio[2] = None
     actualitzar_pantalla()
 
-
 def acabar(guanyador):
     global fi_partida
     fi_partida = True
-    finestra_mare.unbind("<Key>")                  # ja no cal el teclat
+    finestra_mare.unbind("<Key>")
     actualitzar_pantalla()
     boto_final = tk.Button(frame_combat, text="Sortir", font=("Arial", 25, "bold"), command=sortir)
     boto_final.place(x=1150, y=20)
-
-
-# Evitem que la finestra es pugui redimensionar si la imatge té una mida fixa
 
 finestra_mare.resizable(False, False)
 
