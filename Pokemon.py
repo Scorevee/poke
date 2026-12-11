@@ -523,7 +523,6 @@ def crear_panell(j, x, color):
     botons_canvi[j].append(crear_boto_canvi(panell, j, 0, 20, 535))
     botons_canvi[j].append(crear_boto_canvi(panell, j, 1, 305, 535))
 
-
 def obrir_combat():
     global frame_combat, label_torn_combat, num_torn, fi_partida
 
@@ -534,7 +533,7 @@ def obrir_combat():
     equips[1] = pokemonj1
     equips[2] = pokemonj2
     for nom in pokemonj1 + pokemonj2:
-        vida[nom] = buscar(nom)[1]          # [1] és la vida màxima
+        vida[nom] = buscar(nom)[1]
     actiu[1] = 0
     actiu[2] = 0
     accio[1] = None
@@ -544,11 +543,11 @@ def obrir_combat():
     num_torn = 1
     fi_partida = False
 
-    # Part de dalt
+    # Torns
     label_torn_combat = tk.Label(frame_combat, text="Torn 1", font=("Arial", 30, "bold"), bg="#0b1220", fg="#f2c14e")
     label_torn_combat.place(x=20, y=20)
 
-    # Els dos panells
+    # Panells dels dos jugadors
     crear_panell(1, 20, "#e8553d")
     crear_panell(2, 680, "#3b8fe0")
 
