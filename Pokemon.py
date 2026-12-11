@@ -556,13 +556,12 @@ def obrir_combat():
 
 
 # Actualitza la pantalla
-
 def actualitzar_pantalla():
     label_torn_combat.config(text="Torn " + str(num_torn))
 
     for j in (1, 2):
         nom = pokemon_actiu(j)
-        dades = buscar(nom)       # [nom, vida, atac, atac.esp, defensa, defensa.esp, velocitat, tipus]
+        dades = buscar(nom)
         vida_maxima = dades[1]
         tipus = dades[7]
         ps = vida[nom]
