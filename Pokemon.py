@@ -239,7 +239,7 @@ def obrir_seleccio():
     boto_va.bind("<Leave>", amagar)
 
     #Floatzel
-    foto_fo = tk.PhotoImage(file="pokemon/419.png")
+    foto_fo = tk.PhotoImage(file="pokemon/419.png").zoom(4).subsample(3)
     img_fo = fons.create_image(800, 0, image=foto_fo, anchor="nw", state="hidden")
     def mostrar(event):
         fons.itemconfig(img_fo, state="normal")
@@ -251,8 +251,8 @@ def obrir_seleccio():
     boto_fo.bind("<Leave>", amagar)
 
     #Serpior
-    foto_se = tk.PhotoImage(file="pokemon/800px-Serperior.png").subsample(2, 2)
-    img_se = fons.create_image(850, 50, image=foto_se, anchor="nw", state="hidden")
+    foto_se = tk.PhotoImage(file="pokemon/800px-Serperior.png").zoom(5).subsample(4)
+    img_se = fons.create_image(765, 10, image=foto_se, anchor="nw", state="hidden")
     def mostrar(event):
         fons.itemconfig(img_se, state="normal")
 
@@ -263,8 +263,8 @@ def obrir_seleccio():
     boto_se.bind("<Leave>", amagar)
 
     #Leafeon
-    foto_le = tk.PhotoImage(file="pokemon/470.png")
-    img_le = fons.create_image(850, 0, image=foto_le, anchor="nw", state="hidden")
+    foto_le = tk.PhotoImage(file="pokemon/470.png").zoom(5).subsample(4)
+    img_le = fons.create_image(785, 10, image=foto_le, anchor="nw", state="hidden")
     def mostrar(event):
         fons.itemconfig(img_le, state="normal")
 
@@ -275,8 +275,8 @@ def obrir_seleccio():
     boto_le.bind("<Leave>", amagar)
 
     #Sceptile
-    foto_sc = tk.PhotoImage(file="pokemon/254.png")
-    img_sc = fons.create_image(850, 0, image=foto_sc, anchor="nw", state="hidden")
+    foto_sc = tk.PhotoImage(file="pokemon/254.png").zoom(3).subsample(2)
+    img_sc = fons.create_image(750, -10, image=foto_sc, anchor="nw", state="hidden")
     def mostrar(event):
         fons.itemconfig(img_sc, state="normal")
 
