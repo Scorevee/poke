@@ -732,13 +732,12 @@ def acabar(guanyador):
 
 finestra_mare.resizable(False, False)
 
-# 3. Creem un Canvas que ocupi tota la finestra
+# Canvas que ocupi tota la finestra
 canvas = tk.Canvas(finestra_mare, width=1300, height=800, bg="darkblue")
 canvas.pack(fill="both", expand=True)
 
 foto = tk.PhotoImage(file="pokemon/Togedemaru.png")
 canvas.create_image(450, 400, image=foto)
-
 
 boto_com = tk.Button(
     finestra_mare,
