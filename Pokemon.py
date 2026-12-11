@@ -415,11 +415,9 @@ def Sceptile(boto_sc):
     print("Jugador 1:", pokemonj1)
     print("Jugador 2:", pokemonj2)
 
-# =====================================================
-#                      COMBAT
-# =====================================================
-# Les dades dels Pokémon, els atacs i el mal estan a Pokemon_stats.py
-# (buscar, atacs_del_pokemon i calcular_dany vénen d'allà)
+
+#COMBAT
+
 
 # Foto de cada Pokémon
 fotos_pokemon = {
