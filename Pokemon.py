@@ -1,6 +1,4 @@
 import tkinter as tk
-import os
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
 from api_login import *
 from Pokemon_stats import *
 app = "Pokemon3v3"
