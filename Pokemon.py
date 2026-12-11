@@ -457,28 +457,21 @@ botons_atac = {}
 botons_canvi = {}
 
 
-# Funcions petites per fer el codi més fàcil
-
+# Funcions
 def altre(j):
-    # El rival: si sóc el jugador 1, el rival és el 2, i al revés
     if j == 1:
         return 2
     return 1
 
-
 def pokemon_actiu(j):
-    # Nom del Pokémon que està lluitant del jugador j
     return equips[j][actiu[j]]
 
-
 def pokemons_banqueta(j):
-    # Els 2 Pokémon que no estan lluitant
     banqueta = []
     for nom in equips[j]:
         if nom != pokemon_actiu(j):
             banqueta.append(nom)
     return banqueta
-
 
 def te_pokemons_vius(j):
     for nom in equips[j]:
@@ -487,8 +480,7 @@ def te_pokemons_vius(j):
     return False
 
 
-# ---------- Crear la pantalla ----------
-
+# Crear la pantalla
 def crear_boto_atac(panell, j, n, x, y):
     boto = tk.Button(panell, font=("Arial", 13, "bold"), fg="white", disabledforeground="#dfe5f0",
                      command=lambda: triar_atac(j, n))
