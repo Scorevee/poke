@@ -416,9 +416,7 @@ def Sceptile(boto_sc):
     print("Jugador 2:", pokemonj2)
 
 
-#COMBAT
-
-
+# COMBAT
 # Foto de cada Pokémon
 fotos_pokemon = {
     "Typhlosion": "pokemon/157.png",
@@ -435,13 +433,11 @@ fotos_pokemon = {
 # Color de cada tipus
 colors_tipus = {"Foc": "#e8553d", "Aigua": "#3b8fe0", "Planta": "#4caf6a", "Normal": "#a9b4c7"}
 
-# ---------- Tecles ----------
-# Jugador 1 (esquerra):  Q W / A S per atacar,  Z X per canviar de Pokémon
-# Jugador 2 (dreta):     I O / K L per atacar,  N M per canviar de Pokémon
+# Tecles
 tecles_atac = {1: ["Q", "W", "A", "S"], 2: ["I", "O", "K", "L"]}
 tecles_canvi = {1: ["Z", "X"], 2: ["N", "M"]}
 
-# ---------- Variables del combat ----------
+# Variables del combat
 equips = {}                       # equips[1] = Pokémon del jugador 1, equips[2] = els del jugador 2
 vida = {}                         # vida["Typhlosion"] = vida que li queda
 actiu = {1: 0, 2: 0}              # posició (0, 1 o 2) del Pokémon que està lluitant de cada jugador
