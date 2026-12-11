@@ -455,7 +455,6 @@ lbl_foto = {}
 botons_atac = {}
 botons_canvi = {}
 
-
 # Funcions
 def altre(j):
     if j == 1:
@@ -477,7 +476,6 @@ def te_pokemons_vius(j):
         if vida[nom] > 0:
             return True
     return False
-
 
 # Crear la pantalla
 def crear_boto_atac(panell, j, n, x, y):
