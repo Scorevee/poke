@@ -457,7 +457,7 @@ botons_atac = {}
 botons_canvi = {}
 
 
-# ---------- Funcions petites per fer el codi més fàcil ----------
+# Funcions petites per fer el codi més fàcil
 
 def altre(j):
     # El rival: si sóc el jugador 1, el rival és el 2, i al revés
