@@ -291,7 +291,7 @@ def actualitzar_torn():
     label_torn.place(x=910, y=600)
     label_equips.config(text=(f"Jugador 1: {pokemonj1} | Jugador 2: {pokemonj2}"))
 
-    # Quan els dos tenen 3 Pokémon: bloquegem els botons i apareix el botó de combatre
+    # Bloqueig al tenir 3
     if len(pokemonj1) == 3 and len(pokemonj2) == 3:
         for b in [boto_ty, boto_fl, boto_to, boto_mi, boto_va, boto_fo, boto_se, boto_le, boto_sc]:
             b.config(state="disabled", bg="gray", disabledforeground="white")
