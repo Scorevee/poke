@@ -438,11 +438,11 @@ tecles_atac = {1: ["Q", "W", "A", "S"], 2: ["I", "O", "K", "L"]}
 tecles_canvi = {1: ["Z", "X"], 2: ["N", "M"]}
 
 # Variables del combat
-equips = {}                       # equips[1] = Pokémon del jugador 1, equips[2] = els del jugador 2
-vida = {}                         # vida["Typhlosion"] = vida que li queda
-actiu = {1: 0, 2: 0}              # posició (0, 1 o 2) del Pokémon que està lluitant de cada jugador
-accio = {1: None, 2: None}        # el que ha triat cada jugador aquest torn
-forcat = {1: False, 2: False}     # True = el seu Pokémon ha caigut i ha de triar-ne un altre
+equips = {}
+vida = {}
+actiu = {1: 0, 2: 0}
+accio = {1: None, 2: None}
+debilitat = {1: False, 2: False}
 num_torn = 1
 fi_partida = False
 registre = []                     # missatges del combat
@@ -566,8 +566,8 @@ def obrir_combat():
     actiu[2] = 0
     accio[1] = None
     accio[2] = None
-    forcat[1] = False
-    forcat[2] = False
+    debilitat[1] = False
+    debilitat[2] = False
     num_torn = 1
     fi_partida = False
     registre = []
@@ -656,7 +656,7 @@ def activar_botons():
     for j in (1, 2):
         # Atacs: només si no has triat ja res i ningú ha de canviar de Pokémon
         estat = "normal"
-        if fi_partida or accio[j] != None or forcat[1] or forcat[2]:
+        if fi_partida or accio[j] != None or debilitat[1] or debilitat[2]:
             estat = "disabled"
         for boto in botons_atac[j]:
             boto.config(state=estat)
@@ -666,9 +666,9 @@ def activar_botons():
         for n in range(2):
             pot_canviar = False
             if vida[banqueta[n]] > 0 and not fi_partida:
-                if forcat[j]:
+                if debilitat[j]:
                     pot_canviar = True       # el meu Pokémon ha caigut: haig de triar-ne un
-                elif not forcat[1] and not forcat[2] and accio[j] == None:
+                elif not debilitat[1] and not debilitat[2] and accio[j] == None:
                     pot_canviar = True       # torn normal: puc canviar si encara no he triat
             if pot_canviar:
                 botons_canvi[j][n].config(state="normal")
@@ -685,9 +685,9 @@ def posar_missatges():
                 text = "Has guanyat el combat!"
             else:
                 text = "Has perdut el combat..."
-        elif forcat[j]:
+        elif debilitat[j]:
             text = nom + " ha caigut! Tria un altre Pokémon."
-        elif forcat[altre(j)]:
+        elif debilitat[altre(j)]:
             text = "Esperant que J" + str(altre(j)) + " triï un Pokémon..."
         elif accio[j] == None:
             text = "Què farà " + nom + "?"
@@ -730,10 +730,10 @@ def triar_canvi(j, n):
     # El jugador j ha premut el Pokémon número n de la banqueta
     nou_pokemon = pokemons_banqueta(j)[n]
 
-    if forcat[j]:
+    if debilitat[j]:
         # El seu Pokémon havia caigut: el canvi es fa ara mateix i comença un torn nou
         actiu[j] = equips[j].index(nou_pokemon)
-        forcat[j] = False
+        debilitat[j] = False
         escriure("J" + str(j) + " treu a " + nou_pokemon + "!")
         nou_torn()
     else:
@@ -780,9 +780,9 @@ def jugar_torn():
     # 5) Si algun Pokémon ha caigut, el seu jugador n'ha de triar un altre
     for j in (1, 2):
         if vida[pokemon_actiu(j)] <= 0:
-            forcat[j] = True
+            debilitat[j] = True
 
-    if forcat[1] or forcat[2]:
+    if debilitat[1] or debilitat[2]:
         actualitzar_pantalla()
     else:
         nou_torn()
