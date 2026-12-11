@@ -445,7 +445,6 @@ accio = {1: None, 2: None}
 debilitat = {1: False, 2: False}
 num_torn = 1
 fi_partida = False
-registre = []                     # missatges del combat
 fotos_combat = {}                 # guardem les fotos aquí perquè Python no les esborri
 
 # ---------- Elements de la pantalla (un per cada jugador: 1 i 2) ----------
@@ -487,12 +486,6 @@ def te_pokemons_vius(j):
         if vida[nom] > 0:
             return True
     return False
-
-
-def escriure(text):
-    # Afegeix un missatge al registre de baix (es veuen els últims 3)
-    registre.append(text)
-    label_registre.config(text="\n".join(registre[-3:]))
 
 
 # ---------- Crear la pantalla ----------
@@ -552,7 +545,7 @@ def crear_panell(j, x, color):
 
 
 def obrir_combat():
-    global frame_combat, label_torn_combat, label_registre, num_torn, fi_partida, registre
+    global frame_combat, label_torn_combat, num_torn, fi_partida
 
     frame_combat = tk.Frame(finestra_mare, bg="#0b1220")
     frame_combat.place(x=0, y=0, width=1300, height=800)
@@ -570,25 +563,18 @@ def obrir_combat():
     debilitat[2] = False
     num_torn = 1
     fi_partida = False
-    registre = []
 
     # Part de dalt
     label_torn_combat = tk.Label(frame_combat, text="Torn 1", font=("Arial", 30, "bold"), bg="#0b1220", fg="#f2c14e")
     label_torn_combat.place(x=20, y=20)
-    tk.Label(frame_combat, text="REGISTRE DEL COMBAT", font=("Arial", 18, "bold"), bg="#0b1220", fg="#f4f1ea").place(x=200, y=30)
 
     # Els dos panells i el VS al mig
     crear_panell(1, 20, "#e8553d")
     crear_panell(2, 680, "#3b8fe0")
     tk.Label(frame_combat, text="VS", font=("Arial", 28, "bold"), bg="#0b1220", fg="#f2c14e").place(x=650, y=400, anchor="center")
 
-    # Registre de baix
-    label_registre = tk.Label(frame_combat, font=("Arial", 12), bg="#101828", fg="white", justify="left", anchor="nw", padx=10, pady=4)
-    label_registre.place(x=20, y=712, width=1260, height=78)
-
     finestra_mare.bind("<Key>", tecla_premuda)     # activem el teclat
     actualitzar_pantalla()
-    escriure("Comença el combat! J1: Q W A S i Z X  ·  J2: I O K L i N M")
 
 
 # ---------- Posar al dia el que es veu a la pantalla ----------
@@ -734,7 +720,6 @@ def triar_canvi(j, n):
         # El seu Pokémon havia caigut: el canvi es fa ara mateix i comença un torn nou
         actiu[j] = equips[j].index(nou_pokemon)
         debilitat[j] = False
-        escriure("J" + str(j) + " treu a " + nou_pokemon + "!")
         nou_torn()
     else:
         # Canvi normal: es farà quan els dos hagin triat
@@ -755,7 +740,6 @@ def jugar_torn():
     for j in (1, 2):
         if accio[j][0] == "canvi":
             actiu[j] = equips[j].index(accio[j][1])
-            escriure("J" + str(j) + " canvia a " + accio[j][1] + "!")
 
     # 2) Després els atacs. Ataca primer qui té més velocitat
     ordre = [1, 2]
@@ -802,16 +786,6 @@ def fer_atac(j):
     if vida[defensor] < 0:
         vida[defensor] = 0
 
-    text = atacant + " usa " + atac[0] + " i fa " + str(dany) + " de mal a " + defensor + "."
-    if mult == 2:
-        text = text + " És molt eficaç!"
-    if mult == 0.5:
-        text = text + " No és gaire eficaç..."
-    escriure(text)
-
-    if vida[defensor] == 0:
-        escriure(defensor + " ha caigut!")
-
 
 def nou_torn():
     global num_torn
@@ -825,7 +799,6 @@ def acabar(guanyador):
     global fi_partida
     fi_partida = True
     finestra_mare.unbind("<Key>")                  # ja no cal el teclat
-    escriure("Guanya el jugador " + str(guanyador) + "!")
     actualitzar_pantalla()
     boto_final = tk.Button(frame_combat, text="Sortir", font=("Arial", 25, "bold"), command=sortir)
     boto_final.place(x=1150, y=20)
