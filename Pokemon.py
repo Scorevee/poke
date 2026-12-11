@@ -551,11 +551,11 @@ def obrir_combat():
     crear_panell(1, 20, "#e8553d")
     crear_panell(2, 680, "#3b8fe0")
 
-    finestra_mare.bind("<Key>", tecla_premuda)     # activem el teclat
+    finestra_mare.bind("<Key>", tecla_premuda)
     actualitzar_pantalla()
 
 
-# ---------- Posar al dia el que es veu a la pantalla ----------
+# Actualitza la pantalla
 
 def actualitzar_pantalla():
     label_torn_combat.config(text="Torn " + str(num_torn))
