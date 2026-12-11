@@ -445,9 +445,9 @@ accio = {1: None, 2: None}
 debilitat = {1: False, 2: False}
 num_torn = 1
 fi_partida = False
-fotos_combat = {}                 # guardem les fotos aquí perquè Python no les esborri
+fotos_combat = {}
 
-# ---------- Elements de la pantalla (un per cada jugador: 1 i 2) ----------
+# Elements de la pantalla
 lbl_nom = {}
 lbl_tipus = {}
 lbl_ps = {}
