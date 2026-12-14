@@ -493,7 +493,7 @@ def crear_boto_canvi(panell, j, n, x, y):
 
 def crear_panell(j, x, color):
     # Un panell és la meitat de la pantalla: un per cada jugador
-    fons = "#0b1220"      # mateix color que el fons del combat (així no es veu el quadrat)
+    fons = "#0b1220"      # igual que el fons del combat
     panell = tk.Frame(frame_combat, bg=fons)
     panell.place(x=x, y=100, width=600, height=600)
 
@@ -511,7 +511,7 @@ def crear_panell(j, x, color):
     lbl_foto[j] = tk.Label(panell, bg=fons)
     lbl_foto[j].place(x=360, y=15)
 
-    # 4 botons d'atac (2 files de 2)
+    # 4 botons d'atac
     botons_atac[j] = []
     botons_atac[j].append(crear_boto_atac(panell, j, 0, 20, 300))
     botons_atac[j].append(crear_boto_atac(panell, j, 1, 305, 300))
