@@ -549,8 +549,7 @@ def obrir_combat():
     fi_partida = False
 
     # Torns
-    label_torn_combat = tk.Label(frame_combat, text="Torn 1", font=("Arial", 30, "bold"), bg="#0b1220", fg="#f2c14e")
-    label_torn_combat.place(x=20, y=20)
+    label_torn_combat = fons_combat.create_text(20, 20, text="Torn 1", font=("Arial", 30, "bold"), fill="#f2c14e", anchor="nw")
 
     # Panells dels dos jugadors
     crear_panell(1, 20, "#e8553d")
@@ -562,7 +561,7 @@ def obrir_combat():
 
 # Actualitza la pantalla
 def actualitzar_pantalla():
-    label_torn_combat.config(text="Torn " + str(num_torn))
+    fons_combat.itemconfig(label_torn_combat, text="Torn " + str(num_torn))
 
     for j in (1, 2):
         nom = pokemon_actiu(j)
