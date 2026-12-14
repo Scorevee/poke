@@ -525,10 +525,14 @@ def crear_panell(j, x, color):
     botons_canvi[j].append(crear_boto_canvi(panell, j, 1, 305, 535))
 
 def obrir_combat():
-    global frame_combat, label_torn_combat, num_torn, fi_partida
+    global frame_combat, fons_combat, foto_fons, label_torn_combat, num_torn, fi_partida
 
     frame_combat = tk.Frame(finestra_mare, bg="#0b1220")
     frame_combat.place(x=0, y=0, width=1300, height=800)
+    fons_combat = tk.Canvas(frame_combat, highlightthickness=0)
+    fons_combat.place(x=0, y=0, width=1300, height=800)
+    foto_fons = tk.PhotoImage(file="pokemon/Fondo.png")
+    fons_combat.create_image(0, 0, image=foto_fons, anchor="nw")
 
     # Preparem les dades: equips, vida, etc.
     equips[1] = pokemonj1
